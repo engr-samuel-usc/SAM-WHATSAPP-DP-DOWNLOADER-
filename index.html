@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SAM WA DP Downloader</title>
+
+    <style>
+        /* BASIC RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* WEBSITE BODY */
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0fdf4;
+            color: #18352a;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            background: #087443;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 14px;
+            color: #d1fae5;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            padding: 30px 15px;
+        }
+
+        /* DOWNLOADER CARD */
+        .downloader {
+            background: white;
+            max-width: 450px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .downloader h2 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* PHONE NUMBER */
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 18px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #087443;
+            box-shadow: 0 0 0 3px #dcfce7;
+        }
+
+        /* GET BUTTON */
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #087443;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:active {
+            background: #065f36;
+        }
+
+        /* MESSAGE */
+        #message {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #64748b;
+        }
+
+        /* PICTURE AREA */
+        #pictureArea {
+            display: none;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        #profilePicture {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 15px;
+            display: block;
+            margin: 0 auto 20px;
+        }
+
+        /* DOWNLOAD BUTTON */
+        #downloadPicture {
+            display: block;
+            background: #087443;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            font-size: 13px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>SAM WA</h1>
+        <p>WhatsApp Profile Picture Downloader</p>
+    </header>
+
+    <!-- MAIN WEBSITE -->
+    <main>
+
+        <section class="downloader">
+
+            <h2>Download WhatsApp DP</h2>
+
+            <p class="description">
+                Enter a WhatsApp phone number to retrieve
+                the profile picture when available.
+            </p>
+
+            <!-- PHONE NUMBER FORM -->
+            <form id="downloadForm">
+
+                <label for="phoneNumber">
+                    WhatsApp Phone Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="phoneNumber"
+                    placeholder="+2347012345678"
+                    required
+                >
+
+                <button type="submit">
+                    Get Profile Picture
+                </button>
+
+            </form>
+
+            <!-- STATUS MESSAGE -->
+            <p id="message">
+                Enter a number to get started.
+            </p>
+
+            <!-- PROFILE PICTURE -->
+            <div id="pictureArea">
+
+                <img
+                    id="profilePicture"
+                    src=""
+                    alt="WhatsApp Profile Picture"
+                >
+
+                <a
+                    id="downloadPicture"
+                    href=""
+                    download="whatsapp-profile.jpg"
+                >
+                    Download Picture
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        SAM WA Downloader © 2026
+    </footer>
+
+    <script>
+        // GET WEBSITE ELEMENTS
+        const downloadForm = document.getElementById("downloadForm");
+
+        const phoneNumber = document.getElementById("phoneNumber");
+
+        const message = document.getElementById("message");
+
+        const pictureArea = document.getElementById("pictureArea");
+
+        const profilePicture = document.getElementById("profilePicture");
+
+        const downloadPicture = document.getElementById("downloadPicture");
+
+
+        // WHEN USER SUBMITS THE FORM
+        downloadForm.addEventListener("submit", function(event) {
+
+            // PREVENT PAGE REFRESH
+            event.preventDefault();
+
+            // GET PHONE NUMBER
+            let number = phoneNumber.value.trim();
+
+            // REMOVE SPACES, BRACKETS AND DASHES
+            number = number.replace(/[\s()-]/g, "");
+
+            // VALIDATE PHONE NUMBER
+            if (!/^\+?[1-9]\d{7,14}$/.test(number)) {
+
+                message.textContent = "Please enter a valid phone number.";
+
+                pictureArea.style.display = "none";
+
+                return;
+            }
+
+            // BACKEND NOT CONNECTED YET
+            message.textContent =
+                "Phone number accepted. WhatsApp retrieval backend is not connected yet.";
+
+            pictureArea.style.display = "none";
+
+        });
+    </script>
+
+</body>
+</html>
